@@ -139,8 +139,19 @@ class CertificateCredentialIssuer implements CredentialIssuer
 		// TODO check that $expiry is not too far in the future,
 		// during some test we ended up with the date 88363-05-14 and MySQL didn't like
 		$expiry = $this->now->add( $this->realm->validity );
+		$mode = $this->realm->getExtra( 'certificate_cn' ) ?? 'random';
+		$cn = $ident;
+		if ( 'user_id' === $mode ) {
+			$cn = $this->user->userId;
+			if ( \strlen( $cn ) > 64 || !preg_match( '/^[a-zA-Z0-9._+-]+(?:@[a-zA-Z0-9.-]+)?$/D', $cn ) ) {
+				throw new DomainException( 'Invalid user ID for certificate common name' );
+			}
+		} elseif ( 'random' !== $mode ) {
+			throw new DomainException( 'Unknown certificate_cn mode' );
+		}
+
 		$userKey = new PrivateKey( new OpenSSLConfig( privateKeyType: OpenSSLKey::KEYTYPE_EC ) );
-		$dn = new DN( ['CN' => $ident] );
+		$dn = new DN( ['CN' => $cn] );
 		$csr = CSR::generate( $dn, $userKey );
 
 		$caCert = $this->realm->getSignerCertificate();

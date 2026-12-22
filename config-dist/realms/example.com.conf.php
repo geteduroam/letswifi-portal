@@ -40,6 +40,11 @@ return [
 	// REQUIRED: Array, list of server names, at least one
 	'server_names' => ['radius.example.com'],
 
+	// OPTIONAL: 'random' (default) or 'user_id' for the certificate common name.
+	// Use only trusted, unique user IDs (ASCII username or username@domain, up to 64 bytes).
+	// The user ID may be visible to visited networks, including as the outer identity.
+	// 'certificate_cn' => 'user_id',
+
 	// Signing certificate authority
 	// This CA must have both certificate and private key available
 	// REQUIRED: String, name of the signer CA
