@@ -70,6 +70,7 @@ class Realm implements JsonSerializable
 			contactId: $realmData->getStringOrNull( 'contact' ),
 			admins: $realmData->has( 'admins' ) ? $realmData->getStrings( 'admins' ) : [],
 			extra: array_filter( [
+				'certificate_cn' => $realmData->getStringOrNull( 'certificate_cn' ),
 				'mobileconfig_identifier' => $realmData->getStringOrNull( 'mobileconfig_identifier' ),
 				'mobileconfig_display_name' => $realmData->getStringOrNull( 'mobileconfig_display_name' ),
 			] ),

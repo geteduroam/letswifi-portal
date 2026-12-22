@@ -41,6 +41,9 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] ) {
 			[
 				'sub' => $user->userId,
 				'realm' => $realm->realmId,
+				...( null !== $user->certificateCn && 'saml_attribute' === $realm->getExtra( 'certificate_cn' )
+					? ['certificate_cn' => $user->certificateCn]
+					: [] ),
 			],
 		), POST_VALUE === $_POST[POST_FIELD] );
 

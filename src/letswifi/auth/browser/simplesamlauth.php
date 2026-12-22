@@ -42,6 +42,7 @@ class SimpleSAMLAuth implements BrowserAuthInterface
 		public readonly array $allowedHomeOrgs = [],
 		public readonly string $homeOrgAttribute = 'schacHomeOrganization',
 		public readonly ?string $autoloadInclude = null,
+		public readonly ?string $certificateCnAttribute = null,
 	) {
 		if ( null !== $autoloadInclude ) {
 			if ( \strlen( $autoloadInclude ) > 2 && '.' === $autoloadInclude[0] && '.' !== $autoloadInclude[1] ) {

@@ -32,6 +32,7 @@ class User implements JsonSerializable
 		public readonly ?string $grantSid = null,
 		public readonly ?string $ip = null,
 		public readonly ?string $userAgent = null,
+		public readonly ?string $certificateCn = null,
 	) {
 		foreach ( $realms as $realmId => $realm ) {
 			\assert( $realmId === $realm->realmId );
