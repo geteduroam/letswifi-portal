@@ -141,10 +141,13 @@ class CertificateCredentialIssuer implements CredentialIssuer
 		$expiry = $this->now->add( $this->realm->validity );
 		$mode = $this->realm->getExtra( 'certificate_cn' ) ?? 'random';
 		$cn = $ident;
-		if ( 'user_id' === $mode ) {
-			$cn = $this->user->userId;
+		if ( 'user_id' === $mode || 'saml_attribute' === $mode ) {
+			$cn = 'user_id' === $mode ? $this->user->userId : $this->user->certificateCn;
+			if ( null === $cn ) {
+				throw new DomainException( 'No SAML attribute available for certificate common name' );
+			}
 			if ( \strlen( $cn ) > 64 || !preg_match( '/^[a-zA-Z0-9._+-]+(?:@[a-zA-Z0-9.-]+)?$/D', $cn ) ) {
-				throw new DomainException( 'Invalid user ID for certificate common name' );
+				throw new DomainException( 'Invalid identity for certificate common name' );
 			}
 		} elseif ( 'random' !== $mode ) {
 			throw new DomainException( 'Unknown certificate_cn mode' );

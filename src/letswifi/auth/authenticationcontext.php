@@ -25,6 +25,7 @@ use fyrkat\oauth\token\Grant;
 use fyrkat\oauth\token\RefreshToken;
 use letswifi\LetsWifiApp;
 use letswifi\auth\browser\BrowserAuthInterface;
+use letswifi\auth\browser\SimpleSAMLAuth;
 use letswifi\error\ForbiddenException;
 use letswifi\error\UnauthorizedException;
 use letswifi\profile\Provider;
@@ -144,6 +145,9 @@ class AuthenticationContext implements JsonSerializable
 				userId: $userId,
 				clientId: null,
 				grantSid: null,
+				certificateCn: $this->browserAuth instanceof SimpleSAMLAuth && null !== $this->browserAuth->certificateCnAttribute
+					? $this->browserAuth->getSingleAttributeValue( $this->browserAuth->certificateCnAttribute )
+					: null,
 			);
 		}
 		if ( \array_key_exists( self::USER_ID_COOKIE_NAME, $_COOKIE ) ) {
@@ -198,10 +202,11 @@ class AuthenticationContext implements JsonSerializable
 			grantSid: $grant->__get( 'sid' ),
 			affiliations: $affiliations,
 			realm: $realm,
+			certificateCn: $grant->__get( 'certificate_cn' ),
 		);
 	}
 
-	private function constructAuthenticatedUser( Provider $provider, string $userId, ?string $clientId, ?string $grantSid, ?array $affiliations = null, ?Realm $realm = null ): User
+	private function constructAuthenticatedUser( Provider $provider, string $userId, ?string $clientId, ?string $grantSid, ?array $affiliations = null, ?Realm $realm = null, ?string $certificateCn = null ): User
 	{
 		return new User(
 			userId: $userId,
@@ -214,6 +219,7 @@ class AuthenticationContext implements JsonSerializable
 			grantSid: $grantSid,
 			ip: $_SERVER['REMOTE_ADDR'] ?? null,
 			userAgent: $_SERVER['HTTP_USER_AGENT'] ?? null,
+			certificateCn: $certificateCn,
 		);
 	}
 }

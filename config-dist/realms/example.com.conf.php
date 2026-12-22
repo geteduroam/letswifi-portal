@@ -44,6 +44,7 @@ return [
 	// Use only trusted, unique user IDs (ASCII username or username@domain, up to 64 bytes).
 	// The user ID may be visible to visited networks, including as the outer identity.
 	// 'certificate_cn' => 'user_id',
+	// Use 'saml_attribute' with the SimpleSAMLphp certificateCnAttribute setting.
 
 	// Signing certificate authority
 	// This CA must have both certificate and private key available

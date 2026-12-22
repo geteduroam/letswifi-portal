@@ -92,6 +92,7 @@ return [
 					// If not set, the NameID is used.
 					// REQUIRED: null|String attribute name
 					'userIdAttribute' => null,
+					// 'certificateCnAttribute' => 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name',
 
 					// The affiliation attribute returned by the IdP.
 					// If not set, no affiliation for realm picking is used,
